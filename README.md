@@ -1,0 +1,85 @@
+<div align="center">
+  <img src="https://raw.githubusercontent.com/Anas-Alnsour/test-3ala-wayn/main/public/images/logo.svg" alt="Wayn? Logo" width="120" height="120" />
+  <h1>Wayn? (وين؟) <br> The Authentic Jordanian Tourism Marketplace</h1>
+  <p><strong>A hyper-localized, enterprise-grade SaaS platform connecting tourists with the real soul of Jordan.</strong></p>
+</div>
+
+---
+
+## 🌍 Overview
+**Wayn? (Where?)** is not just a tourism directory; it is an immersive, multi-tenant ecosystem designed to revolutionize how visitors experience Jordan. By bridging the gap between international tourists and local Jordanian citizens, **Wayn?** provides an authentic lens into the country's hidden gems, local flavors, and rich heritage.
+
+Built with a cinematic, glassmorphism aesthetic and deeply integrated traditional Jordanian elements (like the iconic red *Shmagh* border), the platform serves as a modern marketplace for 6 distinct user roles, driving economic growth and authentic cultural exchange.
+
+## ✨ Key Features
+- **⚡ Blazing Fast SPA Architecture:** Powered by **Alpine.js**, the dashboards feel instantaneous. Zero page reloads, seamless state management, and buttery-smooth staggered entrance animations.
+- **🎨 Deep Dynamic Theming:** The entire UI dynamically transforms its color palette based on the authenticated user's role (e.g., Petra Rose for Tourists, Olive Tree Green for Locals, Royal Gold for Admins).
+- **🗣️ Bulletproof Bilingual Engine:** A flawless LTR/RTL toggle system that swaps languages (English/Arabic) instantly via DOM manipulation, with zero language bleed.
+- **🤖 AI Trip Planner:** A built-in smart engine that generates personalized, block-by-block daily itineraries based on user interests.
+- **📚 Wikipedia-Driven Content:** Asynchronous fetching of dynamic Wikipedia imagery ensures historically accurate and authentic visual representations of Jordanian cities and landmarks.
+
+## 👥 The 6-Role Ecosystem
+The heart of Wayn? lies in its complex, interconnected role-based architecture:
+
+1. **👑 Admin (Royal Gold):** The platform overseers. Admins moderate user submissions, approve "Hidden Gems", and monitor platform-wide revenue and analytics.
+2. **🇯🇴 Local (Olive Tree Green):** The "Sons of the Country". Locals can submit hidden, off-the-beaten-path locations and unlock exclusive local-only discounts.
+3. **🎒 Tourist (Petra Rose):** The explorers. Tourists get access to AI-generated itineraries, real-time currency conversion (USD to JOD), and emergency safety tools (فزعة وطوارئ).
+4. **🍽️ Restaurant (Warm Saffron):** Culinary partners. Restaurant owners can publish time-sensitive, dynamic daily offers to drive immediate foot traffic.
+5. **🏨 Hotel (Deep Azure):** Hospitality partners. Hotel managers have a live operations dashboard to manage real-time guest requests (Room Service, Checkout) and track occupancy.
+6. **🧭 Assistant/Guide (Desert Sunset Orange):** The tour leaders. Guides can set their availability, propose new hiking routes, and track their upcoming groups.
+
+## 🛠️ Tech Stack
+This application is built on a robust, modern stack optimized for enterprise scalability:
+- **Backend:** Laravel 11/12 (PHP 8.2+), MySQL
+- **Frontend:** Tailwind CSS (JIT via Vite), Alpine.js, Vanilla JS
+- **Architecture:** Multi-auth Eloquent Models, AJAX-driven Controllers, RESTful API principles
+
+## 🚀 Installation Guide
+
+Want to run Wayn? locally? Follow these steps to get the environment up and running:
+
+### Prerequisites
+- PHP 8.2 or higher
+- Composer
+- Node.js & npm
+- MySQL
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Anas-Alnsour/test-3ala-wayn.git
+cd test-3ala-wayn
+```
+
+### 2. Install Backend Dependencies
+```bash
+composer install
+```
+
+### 3. Install Frontend Dependencies & Compile Assets
+```bash
+npm install
+npm run build
+```
+
+### 4. Environment Setup
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+*Configure your `.env` file with your local MySQL database credentials.*
+
+### 5. Run Migrations & Seeders
+This will build the schema and populate the 6 role-based testing accounts, cities, and attractions.
+```bash
+php artisan migrate --seed
+```
+
+### 6. Serve the Application
+Start the Laravel development server:
+```bash
+php artisan serve
+```
+Visit `http://localhost:8000` in your browser.
+
+---
+*Built with ❤️ in Jordan. Ready for Production.*
