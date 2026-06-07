@@ -25,7 +25,9 @@
                 </div>
                 <div>
                     <span class="block text-2xl font-black font-serif text-transparent bg-clip-text bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] tracking-wider">Wayn Guide</span>
-                    <span class="block text-xs text-[#2E7D32] font-bold uppercase tracking-widest">Tour Guide</span>
+                    <span class="block text-xs text-[#2E7D32] font-bold uppercase tracking-widest">
+                        {{ $user->role === 'assistant' ? 'مساعد سياحي' : 'Tour Guide' }}
+                    </span>
                 </div>
              </a>
              <button @click="sidebarOpen = false" class="md:hidden text-gray-400 hover:text-[#2E7D32] bg-transparent border-none cursor-pointer">
@@ -41,7 +43,9 @@
                 <div>
                     <h4 class="text-white font-bold">{{ $user->name }}</h4>
                     <p class="text-gray-400 text-sm">{{ $user->email }}</p>
-                    <span class="inline-block mt-1 px-2 py-0.5 bg-[#2E7D32]/20 text-[#2E7D32] text-xs rounded-full">Tour Guide</span>
+                    <span class="inline-block mt-1 px-2 py-0.5 bg-[#2E7D32]/20 text-[#2E7D32] text-xs rounded-full">
+                        {{ $user->role === 'assistant' ? 'مساعد سياحي' : 'دليل سياحي' }}
+                    </span>
                 </div>
             </div>
         </div>
@@ -92,7 +96,7 @@
                      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                  </button>
                  <h2 class="text-3xl font-black text-white hidden sm:block">
-                     <span x-text="language === 'ar' ? 'مرحباً أيها الدليل، ' : 'Welcome, Guide '"></span>
+                     <span x-text="language === 'ar' ? 'مرحباً أيها الدليل، ' : 'Welcome, '"></span>
                      <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2E7D32] to-[#1B5E20]">{{ $user->name }}</span> 🧭
                  </h2>
              </div>
@@ -193,7 +197,7 @@
                             <div class="bg-[#0d1f0d] border border-[#1a3a1a] rounded-2xl p-6">
                                 <label class="block text-[#2E7D32] font-bold mb-3">نوع الحساب / Account Type</label>
                                 <div class="bg-[#0a1a0a] rounded-xl px-4 py-3 text-white">
-                                    🧭 دليل سياحي / Tour Guide
+                                    {{ $user->role === 'assistant' ? '🧭 مساعد سياحي / Travel Assistant' : '🧭 دليل سياحي / Tour Guide' }}
                                 </div>
                             </div>
 
@@ -243,6 +247,8 @@
                                 @enderror
                             </div>
 
+                            <!-- تم إزالة حقل رقم الهاتف -->
+
                             <div class="bg-[#0d1f0d] border border-[#1a3a1a] rounded-2xl p-6">
                                 <label class="block text-[#2E7D32] font-bold mb-2">صورة شخصية / Profile Image</label>
                                 <input type="file" name="image" accept="image/*"
@@ -288,11 +294,11 @@
                             <div class="text-6xl mb-4">❌</div>
                             <h3 class="text-2xl font-bold text-red-400 mb-3">تم رفض الطلب</h3>
                             <p class="text-gray-400">عذراً، لم تتم الموافقة على طلبك. يرجى مراجعة البيانات وإعادة المحاولة.</p>
-                            <button onclick="event.preventDefault(); document.getElementById('resubmit-form').submit();" class="mt-6 px-6 py-3 bg-[#2E7D32] text-white rounded-xl font-bold hover:bg-[#1B5E20] transition">
-                                إعادة إرسال الطلب
-                            </button>
-                            <form id="resubmit-form" method="POST" action="{{ route('guide.resubmit') }}" class="hidden">
+                            <form method="POST" action="{{ route('guide.resubmit') }}" class="mt-6">
                                 @csrf
+                                <button type="submit" class="px-6 py-3 bg-[#2E7D32] text-white rounded-xl font-bold hover:bg-[#1B5E20] transition">
+                                    إعادة إرسال الطلب
+                                </button>
                             </form>
                         </div>
                     @endif

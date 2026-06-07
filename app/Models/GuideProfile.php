@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GuideProfile extends Model
 {
+    protected $table = 'guide_profiles';
+    
     protected $fillable = [
         'user_id',
         'city_id',
@@ -14,6 +16,7 @@ class GuideProfile extends Model
         'languages',
         'price_per_day',
         'availability',
+        // 'phone',  // تم إزالة phone نهائياً
         'image_url',
         'status'
     ];

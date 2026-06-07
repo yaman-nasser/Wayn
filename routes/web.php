@@ -57,7 +57,7 @@ Route::middleware(['auth'])->group(function () {
             'local'      => '/local/dashboard',
             'restaurant' => '/restaurant/dashboard',
             'hotel'      => '/hotel/dashboard',
-            'assistant'  => '/assistant/dashboard',
+            'assistant'  => '/guide/dashboard',  // إرسال المساعد إلى صفحة المرشد السياحي
             'guide'      => '/guide/dashboard',
             default      => '/tourist/dashboard',
         };
@@ -113,8 +113,10 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/dashboard', function () {
             return view('dashboards.admin');
         })->name('admin.dashboard');
-            // Store Attraction (إضافة معلم سياحي من الأدمن)
-    Route::post('/attraction/store', [AdminApprovalController::class, 'storeAttraction'])->name('admin.attraction.store');
+        
+        // Store Attraction (إضافة معلم سياحي من الأدمن)
+        Route::post('/attraction/store', [AdminApprovalController::class, 'storeAttraction'])->name('admin.attraction.store');
+        
         // Approvals Page
         Route::get('/approvals', [AdminApprovalController::class, 'index'])->name('admin.approvals');
         
@@ -183,9 +185,11 @@ Route::middleware(['auth'])->group(function () {
     });
 
     // ---------- Assistant Dashboard (المساعد) ----------
+    // ملاحظة: المستخدم من نوع assistant يتم توجيهه إلى guide dashboard
+    // هذا الـ Route موجود للتوافق ولكن لا يتم استخدامه حالياً
     Route::middleware(['role:assistant'])->prefix('assistant')->group(function () {
         Route::get('/dashboard', function () {
-            return view('dashboards.assistant');
+            return view('dashboards.guide');
         })->name('assistant.dashboard');
     });
 

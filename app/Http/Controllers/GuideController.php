@@ -25,6 +25,8 @@ class GuideController extends Controller
         try {
             $user = Auth::user();
             
+            Log::info('Guide registration started for user: ' . $user->id);
+            
             // منع تكرار الطلب
             $exists = GuideProfile::where('user_id', $user->id)->first();
             if ($exists) {
@@ -33,10 +35,9 @@ class GuideController extends Controller
 
             $request->validate([
                 'city_id' => 'required|exists:cities,id',
-                'bio' => 'required|string',
+                'bio' => 'required|string|min:10',
                 'languages' => 'required|string',
                 'price_per_day' => 'nullable|numeric',
-                'phone' => 'nullable|string|max:20',
                 'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             ]);
 
@@ -47,22 +48,22 @@ class GuideController extends Controller
                 $filename = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
                 $path = $image->storeAs('guides', $filename, 'public');
                 $imageUrl = Storage::url($path);
+                Log::info('Image uploaded: ' . $imageUrl);
             }
 
-            // إنشاء سجل الدليل السياحي
+            // إنشاء سجل الدليل السياحي (بدون phone)
             $guide = GuideProfile::create([
                 'user_id' => $user->id,
                 'city_id' => $request->city_id,
                 'bio' => $request->bio,
                 'languages' => $request->languages,
                 'price_per_day' => $request->price_per_day,
-                'phone' => $request->phone,
                 'image_url' => $imageUrl,
                 'status' => 'pending',
                 'availability' => true
             ]);
 
-            Log::info('Guide profile created: ' . $guide->id);
+            Log::info('Guide profile created successfully: ID ' . $guide->id);
             
             return redirect()->back()->with('success', 'تم إرسال طلب الدليل السياحي للموافقة. سيتم إشعارك عند الموافقة.');
             
@@ -82,7 +83,6 @@ class GuideController extends Controller
                 'bio' => 'required|string',
                 'languages' => 'required|string',
                 'price_per_day' => 'nullable|numeric',
-                'phone' => 'nullable|string|max:20',
                 'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             ]);
 
@@ -102,7 +102,6 @@ class GuideController extends Controller
             $guide->bio = $request->bio;
             $guide->languages = $request->languages;
             $guide->price_per_day = $request->price_per_day;
-            $guide->phone = $request->phone;
             $guide->status = 'pending';
             $guide->save();
 
